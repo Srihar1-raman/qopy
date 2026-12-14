@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import worker from './index.ts';
 
-const previewPaths = ['/social/qopy-demo-v1.mp4', '/social/qopy-share-v2.mp4'];
+const previewPaths = ['/social/qopy-demo-v1.mp4', '/social/qopy-share-v2.mp4', '/social/qopy-share-v3.mp4'];
 const modified = 'Thu, 01 Oct 2026 00:00:00 GMT';
 
 for (const path of previewPaths) test(`${path} serves the actual versioned asset`, async (t) => {
-  // Read inside each suite so either version can be tested independently. A full
+  // Read inside each suite so any version can be tested independently. A full
   // test run still fails if a supported asset is missing, empty, or oversized.
   const file = await readFile(new URL(`../public${path}`, import.meta.url));
   assert.ok(file.length > 100, 'preview must contain enough bytes for the range cases');

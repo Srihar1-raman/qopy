@@ -34,7 +34,7 @@ Use **Cloudflare Workers Static Assets**. Cloudflare recommends Workers for new 
 
 The Mac buttons still use [GitHub Releases](https://github.com/Srihar1-raman/qopy-releases/releases/latest/download/qopy.dmg). Moving the website does not move or change the app release. The existing `public/qopy.dmg` remains in the repository, but the buttons do not use it.
 
-Vercel's analytics package, injected script, and download-click tracking have been removed. The existing Cloudflare zone injects Cloudflare Web Analytics at the edge; the website disclosure reflects that verified behavior. There is no analytics package in the source. App policy text is otherwise unchanged.
+Vercel's analytics package, injected script, and download-click tracking have been removed. The existing Cloudflare zone injects Cloudflare Web Analytics at the edge; the website disclosure reflects that verified behavior. There is no analytics package in the source. The policy distinguishes local capture history and clipboard access from data sent to the website.
 
 ## Deploy later through GitHub
 
@@ -52,7 +52,7 @@ Vercel's analytics package, injected script, and download-click tracking have be
    - Keep preview-branch builds disabled for the initial migration
    - No application secrets or account IDs are needed in source
 4. Let Cloudflare install npm dependencies from the lockfile. The [build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) reads `.node-version`. If dependency installation is overridden, use `npm ci` and include dev dependencies (Wrangler/Vite are build tools).
-5. Wait for a successful deployment, then open the exact `workers.dev` URL shown by Cloudflare. Check desktop/mobile layout, animated demo and pause, reduced motion, both Mac buttons, GitHub, legal dialogs, favicon, and social image before touching DNS.
+5. Wait for a successful deployment, then open the exact `workers.dev` URL shown by Cloudflare. Check desktop/mobile layout, sample selection and copying, reduced motion, both Mac buttons, GitHub, legal dialogs, favicon, and social image before touching DNS.
 
 ## Deploy directly and preserve the portfolio
 
@@ -65,7 +65,7 @@ npx wrangler deploy
 
 This uploads the local build without a GitHub push. The configuration attaches only `qopy.combif1am.site` as a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Cloudflare manages that subdomain's DNS record and certificate. No registrar or nameserver change is needed because `combif1am.site` is already an active Cloudflare zone.
 
-After each deployment, verify HTTPS, assets, the demo/pause control, legal dialogs and Mac links on the exact production hostname. Check that the root portfolio still serves normally and remains attached to `folio-combif1am`. Do not change root-zone records, zone-wide analytics, the folio Worker, or `qopy.site` as part of a qopy update.
+After each deployment, verify HTTPS, assets, the sample copy controls, legal dialogs and Mac links on the exact production hostname. Check that the root portfolio still serves normally and remains attached to `folio-combif1am`. Do not change root-zone records, zone-wide analytics, the folio Worker, or `qopy.site` as part of a qopy update.
 
 Cloudflare may [inject Web Analytics at the edge](https://blog.cloudflare.com/the-rum-diaries-enabling-web-analytics-by-default/), independently of source code. Check rendered scripts when changing analytics disclosures. A future analytics exclusion must be scoped to this hostname so the portfolio's settings are preserved.
 
@@ -78,8 +78,7 @@ Cloudflare may [inject Web Analytics at the edge](https://blog.cloudflare.com/th
 - `/robots.txt` permits crawling and advertises `/sitemap.xml`. The sitemap contains only the canonical homepage. Section anchors and Privacy/Terms dialogs are not separate pages. Do not invent `lastmod` dates or sitemap routes.
 - `/llms.txt` is a small optional agent index linked to `/index.md`, a maintained Markdown counterpart. The Markdown page is marked `noindex` to avoid a duplicate search result. These follow the [llms.txt proposal](https://llmstxt.org/); they do not guarantee indexing, AI citations, or rankings. [Google's AI guidance](https://developers.google.com/search/docs/appearance/ai-features) requires no special AI text file.
 - JSON-LD describes the website, page, and Mac utility using existing visible facts. No invented offer, price, review, or rating is supplied, so don't claim [Google software-app rich-result eligibility](https://developers.google.com/search/docs/appearance/structured-data/software-app).
-- `/social/qopy-share-v2.png` is the static 1200×630 card. Its composition source is `design/share-preview.html` and `design/share-preview-frame.svg`; it matches the video’s first frame. Metadata includes absolute HTTPS URLs, dimensions, media type, and alt text. This aligns with [Open Graph](https://ogp.me/) and [LinkedIn's sharing guidance](https://www.linkedin.com/help/linkedin/answer/a521928/making-your-website-shareable-on-linkedin?lang=en).
-- `/social/qopy-share-v2.mp4` is the 1200×630, 12-second simulated walkthrough (H.264, no audio). Its left-hand logo and headline stay fixed while the demo moves on the right; the website hero is unchanged. `og:video` offers it as a progressive enhancement: [Apple Messages documents direct MP4 previews](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages/), but playback depends on the client and settings. X remains a `summary_large_image` card. Do not promise GIF/SVG animation or video playback across all platforms; no X Player Card or native app recording is implied.
+- `/social/qopy-share-v3.png` and `/social/qopy-share-v3.mp4` use the original green icon and the same generated Fort Kochi postcard as the homepage. The 1200×630 composition in `design/share-preview.html` runs a five-second CSS loop. The homepage maps the selection to the printed words using local coordinates. A drag or tap copies the selected words immediately. The automatic animation never writes to the clipboard. The demo does not request screen access. Earlier media URLs remain available.
 
 Keep versioned media filenames immutable. Publish a new filename when changing a card/video and update the metadata; social platforms can cache old previews. Re-fetch with the platform's official inspector where available. Platform account-based previews and search indexing are not validated merely by a successful deployment.
 

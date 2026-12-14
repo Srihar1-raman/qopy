@@ -1,7 +1,6 @@
-// Existing app policy retained; website wording reflects the current frontend.
 export function TermsContent() {
   return <div className="legal-copy">
-              <p><strong>Last updated:</strong> October 1, 2026</p>
+              <p><strong>Last updated:</strong> 14 Dec 2026</p>
 
               <h3>1. ACCEPTANCE OF TERMS</h3>
               <p>By downloading, installing, or using qopy, you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the application.</p>
@@ -13,7 +12,7 @@ export function TermsContent() {
               <p>qopy utilizes Apple's native on-device Optical Character Recognition (OCR) technology (Vision Framework) to extract text from screen content. All text recognition processing occurs locally on your device. No images, screenshots, or extracted text are transmitted to any external servers.</p>
 
               <h3>4. PRIVACY & DATA</h3>
-              <p>qopy does not collect, store, or transmit any personal data, usage analytics, or user content. The application operates entirely offline. When screen recording permission is granted, qopy captures screen content solely for performing OCR text extraction within the application memory. This data is not saved, logged, or shared with any third party.</p>
+              <p>qopy recognizes text on your Mac. It puts the result on the system clipboard and may keep a local capture history. It does not send your captures to us. Other apps with clipboard access may be able to read copied text.</p>
 
               <h3>5. PERMISSIONS</h3>
               <p>qopy requires certain macOS permissions to function: screen recording and accessibility. These permissions are used exclusively for capturing screen content and enabling global hotkeys. The permissions are not used for any purpose other than core text extraction functionality.</p>
@@ -34,12 +33,12 @@ export function TermsContent() {
 
 export function PrivacyContent() {
   return <div className="legal-copy">
-              <p><strong>Last updated:</strong> October 1, 2026</p>
+              <p><strong>Last updated:</strong> 14 Dec 2026</p>
 
               <h3>1. PRIVACY COMMITMENT</h3>
               <p>qopy operates entirely offline. All text recognition happens locally on the device using Apple's Vision Framework.</p>
 
-              <h3>2. WHAT IS NOT COLLECTED</h3>
+              <h3>2. WHAT THE MAC APP DOES NOT SEND TO US</h3>
               <ul>
                 <li>No personal information</li>
                 <li>No usage analytics or telemetry</li>
@@ -55,8 +54,8 @@ export function PrivacyContent() {
                 <li>Screen content is captured temporarily in memory only</li>
                 <li>Text recognition is performed entirely on-device using Apple's native APIs</li>
                 <li>Extracted text is copied directly to the clipboard</li>
-                <li>All data is discarded immediately after processing</li>
-                <li>Nothing is saved, stored, or transmitted</li>
+                <li>Copied text may remain on your clipboard and in local capture history</li>
+                <li>Your system settings and clipboard tools can affect where copied text is available</li>
               </ul>
 
               <h3>4. NO NETWORK TRANSMISSION</h3>
@@ -71,7 +70,7 @@ export function PrivacyContent() {
               <p>These permissions are granted through macOS system settings and can be revoked at any time.</p>
 
               <h3>6. THIRD PARTIES</h3>
-              <p>qopy does not share any data with third parties. There are no analytics providers, advertising networks, or affiliate partners.</p>
+              <p>The Mac app processes captures locally. The website uses Cloudflare Web Analytics, and GitHub hosts the download. Those services may receive information about your visit or download.</p>
 
               <h3>7. CHANGES TO POLICY</h3>
               <p>If this policy is updated, it will be to clarify practices. The fundamental commitment to privacy will not change.</p>

@@ -2,7 +2,7 @@
 
 > A Mac menu bar utility for selecting text in images or videos and copying it to the clipboard.
 
-The canonical website is https://qopy.combif1am.site/. qopy requires macOS 14 or later. The website's animated walkthrough is a simulated demo, not a native app recording.
+The canonical website is https://qopy.combif1am.site/. qopy requires macOS 14 or later. The interactive demo uses sample text and does not request screen access.
 
 ## Product
 

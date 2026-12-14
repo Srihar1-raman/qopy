@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>qopy social preview composition</title>
-    <style>
-      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #faf9f6; }
-      .share-frame { display: block; width: 1200px; height: 630px; }
-      #preview-demo { position: absolute; left: 640px; top: 148px; width: 500px; }
-      #preview-demo .demo-controls, #preview-demo .demo-timeline { display: none; }
-      #preview-demo .demo-screen { border-radius: 24px; border-color: #cbd5e7; box-shadow: 0 14px 34px #2e427512; }
-    </style>
-  </head>
-  <body>
-    <img class="share-frame" src="./share-preview-frame.svg" alt="qopy — Copy text from your screen. macOS 14+" />
-    <div id="preview-demo"></div>
-    <script type="module" src="./share-preview.tsx"></script>
-  </body>
+<meta charset="utf-8">
+<title>qopy share preview</title>
+<style>
+  body { margin:0; width:1200px; height:630px; background:#fdfdfc; text-align:center; color:#181a1c; }
+  header { display:flex; justify-content:center; gap:10px; align-items:center; font:700 32px -apple-system,sans-serif; letter-spacing:-2px; padding-top:22px; }
+  header img { border-radius:22%; }
+  h1 { font:normal 60px/1 Georgia,serif; letter-spacing:-3px; margin:20px 0 26px; }
+  figure { width:900px; height:450px; position:relative; margin:auto; overflow:hidden; }
+  figure::after { content:""; position:absolute; top:39%; left:49%; width:38%; height:34%; outline:2px solid white; box-shadow:0 0 0 1050px #0005; transform-origin:top left; animation:drag 5s infinite; }
+  figcaption { position:absolute; bottom:11%; left:60%; background:#17191b; padding:10px 20px; color:white; font:500 20px -apple-system,sans-serif; border-radius:8px; z-index:1; animation:done 5s infinite; }
+  @keyframes drag { 0%,12% {opacity:0;transform:scale(0)} 15% {opacity:1} 48%,68% {opacity:1;transform:none} 70%,100% {opacity:0} }
+  @keyframes done { 0%,68%,100% {opacity:0} 72%,94% {opacity:1} }
+</style>
+<header><img src="/qopy.png" width="42" alt="">qopy</header>
+<h1>Copy text from your screen</h1>
+<figure><img src="/kochi.jpg" width="900" alt="Postcard from Fort Kochi"><figcaption>Text copied</figcaption></figure>
 </html>

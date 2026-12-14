@@ -20,7 +20,7 @@ If macOS blocks the app, verify the download came from the linked GitHub release
 
 ## Website and policies
 
-The website's animated hero is a simulated walkthrough, not a recording of the native app. Privacy and Terms are dialogs opened from the homepage footer, not separate pages.
+The interactive demo copies selected sample text and does not read your screen. Privacy and Terms are dialogs opened from the homepage footer, not separate pages.
 
 The website uses Cloudflare Web Analytics. Website analytics are separate from the downloaded Mac application's privacy policy; consult the homepage dialogs for the full policy text.
 

@@ -3,6 +3,7 @@
 const previewPaths = new Set([
   '/social/qopy-demo-v1.mp4',
   '/social/qopy-share-v2.mp4',
+  '/social/qopy-share-v3.mp4',
 ]);
 
 type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
