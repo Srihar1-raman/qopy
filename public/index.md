@@ -12,11 +12,10 @@ Select text in images or videos and copy it to your clipboard. qopy is a menu ba
 
 ## Install
 
-1. [Download qopy for Mac](https://github.com/Srihar1-raman/qopy-releases/releases/latest/download/qopy.dmg).
+1. [Download qopy for Mac](https://qopy.combif1am.site/qopy.dmg).
 2. Open the .dmg, drag qopy into Applications, and open it.
-3. When prompted, enable Screen Recording and Accessibility in System Settings → Privacy & Security for screen capture and the global shortcut. These permissions can be revoked there.
-
-If macOS blocks the app, verify the download came from the linked GitHub release. Only if you trust it, use Open Anyway in System Settings → Privacy & Security and follow the macOS prompts.
+3. If Apple can’t verify qopy, click Done. Only if you trust the download, open System Settings → Privacy & Security, scroll to Security, choose Open Anyway next to qopy and confirm. Leave “Allow applications from” unchanged.
+4. When prompted, enable Screen Recording and Accessibility in System Settings → Privacy & Security for screen capture and the global shortcut. These permissions can be revoked there.
 
 ## Website and policies
 

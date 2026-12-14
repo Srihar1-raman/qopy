@@ -1,25 +1,44 @@
 import {useRef, useState} from "react";
-import {ArrowDownToLine, X} from "lucide-react";
+import {ArrowDownToLine, MoveRight, X} from "lucide-react";
 import {PrivacyContent, TermsContent} from "./components/LegalContent";
 import Postcard from "./components/Postcard";
 
-const download = "https://github.com/Srihar1-raman/qopy-releases/releases/latest/download/qopy.dmg";
+const download = "https://qopy.combif1am.site/qopy.dmg";
 const titles = {setup: "Set up qopy", privacy: "Privacy", terms: "Terms of service"};
 
 function Setup() {
-  return <>
-    <p>You'll need a Mac running macOS 14 or later.</p>
-    <ol>
-      <li>Open the downloaded disk image, drag qopy to Applications and launch it.</li>
-      <li>When prompted, allow Screen Recording and Accessibility under System Settings → Privacy &amp; Security. Reopen qopy if macOS asks.</li>
-      <li>Press ⌘⇧2 and drag over the words you want. Press ⌘V to paste them.</li>
-    </ol>
+  return <div className="install">
+    <p>Open the .dmg, then drag qopy into Applications.</p>
+    <div className="install-drag" aria-hidden="true">
+      <div><img src="/qopy.png" width="66" height="66" alt=""/>qopy</div>
+      <MoveRight size={54} strokeWidth={1.4}/>
+      <div>
+        <svg width="82" height="66" viewBox="0 0 82 66" fill="none">
+          <defs>
+            <linearGradient id="folder" x2="0" y2="1">
+              <stop stopColor="#8cdeff"/><stop offset="1" stopColor="#31a7ef"/>
+            </linearGradient>
+          </defs>
+          <path fill="#248ed2" d="M2 10Q2 4 8 4H29Q32 4 35 7L40 12H74Q80 12 80 18V54H2Z"/>
+          <rect x="5" y="16" width="72" height="30" rx="4" fill="white"/>
+          <rect x="1" y="18" width="80" height="46" rx="6" fill="url(#folder)"/>
+          <path d="M31 53 44 30M38 30l13 23M27 46h28" stroke="#227fb8" strokeWidth="4" strokeLinecap="round"/>
+        </svg>
+        Applications
+      </div>
+    </div>
+    <strong>Open qopy from Applications.</strong>
+    <p>If Apple can’t verify it, click <b>Done</b>. Only continue if you trust the download.</p>
+    <img className="security-guide" src="/qopy-security.svg" width="448" height="146"
+      alt="In System Settings, open Privacy &amp; Security. Scroll to Security and click Open Anyway next to qopy."/>
     <details>
-      <summary>What if macOS blocks the app?</summary>
-      <p>Check that you downloaded qopy from the linked GitHub release. If you trust the app, go to System Settings → Privacy &amp; Security and choose Open Anyway for qopy.</p>
+      <summary>Need help?</summary>
+      <p>No window? Open the qopy drive in Finder’s sidebar or on your desktop.</p>
+      <p>This release isn’t notarized. Open Anyway appears after a blocked launch. Leave “Allow applications from” unchanged.</p>
+      <p>Look for qopy in the menu bar. Allow Screen Recording and Accessibility when prompted, then press ⌘⇧2.</p>
     </details>
     <a className="download" href={download}>Download for Mac <ArrowDownToLine size={16}/></a>
-  </>;
+  </div>;
 }
 
 export default function App() {
@@ -35,7 +54,7 @@ export default function App() {
     <header>
       <div className="brand"><img src="/qopy.png" alt="" width="40" height="40"/>qopy</div>
       <button className="setup" onClick={() => open("setup")}>How to install</button>
-      <a className="download" href={download}>Download for Mac <ArrowDownToLine size={16}/></a>
+      <a className="download" href={download} onClick={() => open("setup")}>Download for Mac <ArrowDownToLine size={16}/></a>
     </header>
     <main>
       <h1>Copy text from your screen</h1>

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 
 const origin = 'https://qopy.combif1am.site';
-const download = 'https://github.com/Srihar1-raman/qopy-releases/releases/latest/download/qopy.dmg';
+const download = 'https://qopy.combif1am.site/qopy.dmg';
 const html = await readFile('dist/index.html', 'utf8');
 const meta = new Map([...html.matchAll(/<meta\s+(?:name|property)="([^"]+)"\s+content="([^"]*)"\s*\/?\s*>/g)].map(m => [m[1], m[2]]));
 

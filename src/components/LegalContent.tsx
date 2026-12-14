@@ -70,7 +70,7 @@ export function PrivacyContent() {
               <p>These permissions are granted through macOS system settings and can be revoked at any time.</p>
 
               <h3>6. THIRD PARTIES</h3>
-              <p>The Mac app processes captures locally. The website uses Cloudflare Web Analytics, and GitHub hosts the download. Those services may receive information about your visit or download.</p>
+              <p>The Mac app processes captures locally. Cloudflare hosts the website and download and provides Web Analytics. It may receive information about your visit or download.</p>
 
               <h3>7. CHANGES TO POLICY</h3>
               <p>If this policy is updated, it will be to clarify practices. The fundamental commitment to privacy will not change.</p>

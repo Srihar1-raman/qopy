@@ -29,6 +29,9 @@ figure { width: min(100%, 900px, max(700px, 102svh)); margin: auto; }
 .sample { position: relative; isolation: isolate; }
 .sample img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
 .surface { position: absolute; inset: 0; touch-action: none; cursor: crosshair; user-select: none; overflow: hidden; }
+/* Pointer events stay on the drag surface. Tab and Enter target a printed line. */
+.postcard-line { position: absolute; pointer-events: none; }
+.surface:has(.postcard-line:focus-visible) .walkthrough { display: none; }
 .selection { position: absolute; box-shadow: 0 0 0 150vmax #0005; outline: 1px solid white; pointer-events: none; }
 .manual-copy { white-space: pre-wrap; user-select: all; -webkit-user-select: all; }
 figcaption { min-height: 70px; gap: 22px; font-size: 15px; }
@@ -45,9 +48,6 @@ article h2 { font-size: 36px; margin-bottom: 22px; }
 article h3 { font-size: 14px; margin: 24px 0 6px; }
 article li { margin-bottom: 12px; }
 article ol, article ul { padding-left: 20px; }
-article details { margin: 24px 0; }
-summary { cursor: pointer; font-weight: 550; }
-details p { margin-top: 12px; }
 .close { float: right; padding: 8px; }
 @media (max-width: 680px) {
   header { padding-block: 20px; gap: 10px; }
@@ -60,8 +60,7 @@ details p { margin-top: 12px; }
   figure { width: 100%; }
   .sample { margin-inline: -5.5556%; }
   .surface { touch-action: pan-y; }
-  figcaption { justify-content: center; flex-wrap: wrap; gap: 5px 25px; font-size: 14px; padding-top: 15px; }
-  figcaption span { width: 100%; text-align: center; }
+  figcaption { gap: 8px; font-size: 14px; }
   footer { justify-content: center; gap: 18px; flex-wrap: wrap; }
   footer span { width: 100%; text-align: center; }
   footer button:first-of-type { display: block; }
@@ -125,4 +124,26 @@ details p { margin-top: 12px; }
 @keyframes receipt {
   0%, 65% { opacity: 0; }
   71%, 100% { opacity: 1; }
+}
+
+.install-drag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 5vw, 32px);
+  padding-block: 23px 30px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.install-drag div { display: grid; justify-items: center; gap: 7px; width: 96px; }
+.install-drag img { border-radius: 22%; }
+.install-drag > svg { margin-bottom: 28px; }
+.install > p { color: #494b4e; }
+.security-guide { display: block; width: 100%; height: auto; margin: 16px 0; }
+.install summary { cursor: pointer; font-weight: 500; }
+.install details p { margin-top: 10px; font-size: 14px; }
+.install .download { margin-top: 18px; }
+@media (max-width: 500px) {
+  article:has(.install) { padding: 20px 16px; font-size: 14px; }
+  .install-drag { padding-block: 15px 21px; }
 }

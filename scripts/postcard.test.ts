@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {readArea, fullText} from "../src/components/postcardText.ts";
+import {readArea} from "../src/components/postcardText.ts";
 
 test("dragging backwards across two lines preserves reading order", () => {
   assert.equal(readArea({x:812, y:265}, {x:605, y:190}), "at the jetty\nfishing nets.");
@@ -13,6 +13,7 @@ test("a tap selects just its line and an empty selection returns no text", () =>
   assert.equal(readArea({x:503,y:170}, {x:721,y:185}), "");
 });
 
-test("selecting the full postcard matches the keyboard alternative", () => {
-  assert.equal(readArea({x:0,y:0}, {x:950,y:475}), fullText);
+test("dragging across the entire postcard preserves all five lines", () => {
+  assert.equal(readArea({x:0,y:0}, {x:950,y:475}),
+    "Fort Kochi\nMeet me at the jetty\nnear the fishing nets.\nThe last ferry leaves\nat six this evening.");
 });

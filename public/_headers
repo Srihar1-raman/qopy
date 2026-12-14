@@ -35,3 +35,8 @@
 /social/qopy-share-v3.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=31536000, immutable
+
+/qopy.dmg
+  Content-Type: application/x-apple-diskimage
+  Content-Disposition: attachment; filename="qopy.dmg"
+  Cache-Control: no-cache

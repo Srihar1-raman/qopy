@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type PointerEvent} from "react";
 import {ClipboardCheck, Pause, Play} from "lucide-react";
-import {fullText, readArea, type Point} from "./postcardText";
+import {rows, readArea, type Point} from "./postcardText";
 
 function point(event: PointerEvent): Point {
   const box = event.currentTarget.getBoundingClientRect();
@@ -17,7 +17,6 @@ export default function Postcard() {
   const [fallback, setFallback] = useState("");
   const [message, setMessage] = useState("");
   const request = useRef(0);
-  const selectAll = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const image = photo.current!;
@@ -72,13 +71,13 @@ export default function Postcard() {
     }
   }}>
     <div className="sample">
-      <img ref={photo} src="/kochi.jpg" width="950" height="475" draggable={false} alt="A Fort Kochi postcard showing a boat moored by palm trees. Use Copy all text to copy the message."/>
-      <div className="surface" onPointerDown={event => {
+      <img ref={photo} src="/kochi.jpg" width="950" height="475" draggable={false} alt="A Fort Kochi postcard showing a boat moored by palm trees."/>
+      <div className="surface" tabIndex={-1} onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
         ++request.current;
         setFallback("");
         event.currentTarget.setPointerCapture(event.pointerId);
-        selectAll.current?.focus({preventScroll: true});
+        event.currentTarget.focus({preventScroll: true});
         setMessage("");
         const start = point(event);
         setDrag({id: event.pointerId, start, end: start});
@@ -96,6 +95,13 @@ export default function Postcard() {
           </div>
           <div className="demo-receipt"><ClipboardCheck size={20}/></div>
         </div>}
+        {rows.map(([top, bottom, line, xs]) => (
+          <button key={line} className="postcard-line" aria-label={`Copy “${line}”`}
+            onClick={() => copy(line)} style={{
+              top: top / 4.75 + "%", height: (bottom - top) / 4.75 + "%",
+              left: xs[0] / 9.5 + "%", width: (xs[xs.length - 1] - xs[0]) / 9.5 + "%"
+            }}/>
+        ))}
         {drag && <div className="selection" style={{
           left: Math.min(drag.start.x,drag.end.x)/9.5+"%",
           top: Math.min(drag.start.y,drag.end.y)/4.75+"%",
@@ -111,7 +117,6 @@ export default function Postcard() {
         setFallback("");
         setDemo(demo === "playing" ? "idle" : "playing");
       }}>{demo === "playing" ? <Pause size={16}/> : <Play size={16}/>}</button>
-      <button ref={selectAll} onClick={() => copy(fullText)}>Copy all text</button>
     </figcaption>
     {fallback && <p className="manual-copy">{fallback}</p>}
   </figure>;

@@ -32,7 +32,7 @@ Use **Cloudflare Workers Static Assets**. Cloudflare recommends Workers for new 
 
 `wrangler.jsonc` serves `dist/`. Only the versioned social MP4 paths use `worker/index.ts` and the `ASSETS` binding, via [selective Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/). All other assets retain static serving. All navigation is `/` plus hash anchors; legal content uses dialogs. Unknown paths return 404. If real client-side routes are added later, review the fallback setting.
 
-The Mac buttons still use [GitHub Releases](https://github.com/Srihar1-raman/qopy-releases/releases/latest/download/qopy.dmg). Moving the website does not move or change the app release. The existing `public/qopy.dmg` remains in the repository, but the buttons do not use it.
+The Mac buttons serve [the installer](https://qopy.combif1am.site/qopy.dmg) from `public/qopy.dmg`. It contains the existing universal Mac release, an Applications shortcut and a visual setup guide. The separate GitHub release is unchanged.
 
 Vercel's analytics package, injected script, and download-click tracking have been removed. The existing Cloudflare zone injects Cloudflare Web Analytics at the edge; the website disclosure reflects that verified behavior. There is no analytics package in the source. The policy distinguishes local capture history and clipboard access from data sent to the website.
 

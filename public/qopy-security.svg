@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 146" font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" fill="#f9f9fb">
+  <title>System Settings → Privacy &amp; Security → Security. Choose Open Anyway next to qopy.</title>
+  <rect width="448" height="146" rx="14" fill="#252527"/>
+  <g transform="translate(16 15)">
+    <rect width="24" height="24" rx="6" fill="#929298"/>
+    <g transform="translate(12 12)" fill="none" stroke="#fefefe">
+      <circle r="8" stroke-dasharray="1.5 1.64" stroke-width="3"/>
+      <circle r="6.5" stroke-width="1.8"/><circle r="2.2" stroke-width="1.5"/>
+      <path d="M0-6V-2M-5 3L-2 1M5 3L2 1" stroke-width="2"/>
+    </g>
+  </g>
+  <text x="48" y="33" font-size="16" font-weight="500">System Settings</text>
+  <path d="m184 22 5 5-5 5" fill="none" stroke="#aaa" stroke-width="2"/>
+  <g transform="translate(204 15)">
+    <rect width="24" height="24" rx="6" fill="#1687fa"/>
+    <path fill="white" d="M7 16 4 11q0-2 2-1l2 2V6q1-2 2 0v5h1V4q1-2 2 0v7h1V5q1-2 2 0v7h1V8q1-2 2 0v6q0 7-6 7-4 0-6-5"/>
+  </g>
+  <text x="236" y="33" font-size="16" font-weight="600">Privacy &amp; Security</text>
+  <text x="17" y="69" font-size="15" font-weight="600">Security</text>
+  <rect x="14" y="78" width="420" height="52" rx="9" fill="#38383b"/>
+  <text x="27" y="110" font-size="16">“qopy” was blocked</text>
+  <rect x="289" y="89" width="132" height="30" rx="7" fill="#66666a"/>
+  <text x="355" y="110" text-anchor="middle" font-size="16" font-weight="500">Open Anyway</text>
+  <path d="M395 113l3 27 6-7 6 11 6-3-7-11 10-1Z" fill="#111" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>
